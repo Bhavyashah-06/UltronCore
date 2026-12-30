@@ -18,6 +18,7 @@
 - [x] Conversation history browser and search by conversation ID
 - [x] Approval center with create, approve and reject ledger operations
 - [x] Explicit notice that approval records do not execute external actions
+- [x] Optional HTTP Basic gate for hosted single-reviewer demos; health probe exempted for host monitoring
 - [x] Mobile navigation and responsive layouts
 
 ## Project presentation
@@ -35,7 +36,8 @@
 ## Not yet implemented
 
 - [ ] Hosted public deployment
-- [ ] Authentication and authorization for remote access
+- [x] Optional single-reviewer HTTP Basic gate for demo access
+- [ ] Production multi-user authentication, granular authorization and rate limiting
 - [ ] Long-term personal profile and semantic memory
 - [ ] Actual tool execution adapters
 - [ ] Voice input and text-to-speech
