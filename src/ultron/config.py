@@ -1,5 +1,4 @@
 """Application configuration with optional .env loading."""
-
 from __future__ import annotations
 
 import os
@@ -31,8 +30,10 @@ class Settings:
     cloud_api_key: str = ""
     cloud_model: str = "gpt-4o-mini"
     database_path: str = "data/ultron.db"
-    host: str = "127.0.0.1"
+    host: str = "0.0.0.0"
     port: int = 8000
+    demo_username: str = ""
+    demo_password: str = ""
 
     @classmethod
     def from_env(cls, load_file: bool = True) -> "Settings":
@@ -53,5 +54,7 @@ class Settings:
             cloud_model=os.getenv("ULTRON_CLOUD_MODEL", defaults.cloud_model),
             database_path=os.getenv("ULTRON_DATABASE_PATH", defaults.database_path),
             host=os.getenv("ULTRON_HOST", defaults.host),
-            port=int(os.getenv("ULTRON_PORT", str(defaults.port))),
+            port=int(os.getenv("ULTRON_PORT", os.getenv("PORT", str(defaults.port)))),
+            demo_username=os.getenv("ULTRON_DEMO_USERNAME", ""),
+            demo_password=os.getenv("ULTRON_DEMO_PASSWORD", ""),
         )
