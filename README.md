@@ -15,7 +15,8 @@ The current MVP focuses on the first four stages: conversational assistance, sav
 - **Hybrid AI routing** — choose local Ollama, an OpenAI-compatible cloud provider, or automatic local-first routing with cloud fallback when configured.
 - **Real AI chat API** — send prompts to the selected configured provider through FastAPI.
 - **Conversation persistence** — user and assistant messages are stored in SQLite and can be reopened through the API and dashboard.
-- **Human approval ledger** — create a proposed-action record and record one approval or rejection. Decisions are one-time and scoped to that record.
+- **Human approval ledger** — create a proposed-action record and record one approval or rejection. Decisions are one-time and scoped to that record; they do not execute the action.
+- **Demo access gate** — optional HTTP Basic authentication protects the dashboard and application APIs when both demo credentials are configured; the health probe remains public for hosting checks.
 - **React command-center dashboard** — live API status, chat workspace, provider selector, conversation history, and approval center.
 - **Automated checks** — GitHub Actions runs Python tests on Python 3.11–3.13 and builds the frontend.
 
@@ -73,7 +74,7 @@ To prepare a hosted demo:
 3. Keep `ULTRON_PROVIDER=cloud`; the hosted demo does not need Ollama.
 4. Deploy manually after reviewing the blueprint and its free-instance limitations.
 
-The demo is protected by HTTP Basic authentication when both demo credentials are set. The free Render filesystem is ephemeral: SQLite conversations and approval records can be lost when the service restarts, sleeps or redeploys. This is a demonstration deployment, not durable production hosting. Never deploy without setting both demo credentials and a cloud API key.
+The dashboard and application APIs are protected by HTTP Basic authentication when both demo credentials are set; `/api/health` is intentionally public for the hosting health probe. The gate is a lightweight single-reviewer demo control, not production identity management. The free Render filesystem is ephemeral: SQLite conversations and approval records can be lost when the service restarts, sleeps or redeploys. This is a demonstration deployment, not durable production hosting. Never deploy without setting both demo credentials and a cloud API key.
 
 A deployment is not live merely because the manifest exists. The public URL should be shared only after the host reports a successful deploy and the health/chat checks pass.
 
@@ -133,7 +134,7 @@ Open http://127.0.0.1:5173. The Vite development server proxies `/api` requests 
 
 - Approval records are **not** an execution engine. Approving a record does not send an email, submit an application, run a command or call an external service.
 - SQLite currently stores conversation messages; personal-profile memory and semantic retrieval are not implemented.
-- Authentication, authorization, rate limiting and production hardening are not yet implemented. Do not expose the API publicly with a provider key until these protections are added.
+- The optional Basic-auth gate is intended only for a small, single-reviewer demo. Multi-user authentication, granular authorization, rate limiting, abuse controls and production hardening are not implemented. Keep the demo password enabled, use HTTPS, and use a restricted provider key with a spending limit.
 - Hosted deployment, voice, connected-app adapters and a packaged desktop client are future work.
 - AI responses can be inaccurate; review important information.
 
