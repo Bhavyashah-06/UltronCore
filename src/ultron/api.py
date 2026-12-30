@@ -38,6 +38,9 @@ def create_app(
     dashboard_dir: str | Path | None = None,
 ) -> FastAPI:
     settings = settings or Settings.from_env()
+    if bool(settings.demo_username) != bool(settings.demo_password):
+        raise ValueError("Set both ULTRON_DEMO_USERNAME and ULTRON_DEMO_PASSWORD, or leave both unset")
+
     memory = ConversationStore(settings.database_path)
     approvals = ApprovalStore(settings.database_path)
     chat_router = router or ChatRouter(settings)
@@ -51,7 +54,7 @@ def create_app(
     @app.middleware("http")
     async def demo_basic_auth(request, call_next):
         # Optional browser-native password gate for public demo deployments.
-        if settings.demo_username and settings.demo_password:
+        if settings.demo_username and settings.demo_password and request.url.path != "/api/health":
             authorization = request.headers.get("authorization", "")
             valid = False
             if authorization.startswith("Basic "):
