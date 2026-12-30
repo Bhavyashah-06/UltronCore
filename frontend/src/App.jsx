@@ -71,17 +71,19 @@ export default function App() {
     setBusy(true);
     setDraft("");
     const temporaryId = "pending-" + Date.now();
-    setMessages(current => [...current, { role: "user", content }, { role: "assistant", content: "Thinking…", id: temporaryId }]);
+    const temporaryUserId = temporaryId + "-user";
+    setMessages(current => [...current, { role: "user", content, id: temporaryUserId }, { role: "assistant", content: "Thinking…", id: temporaryId }]);
     try {
       const result = await request("/api/chat", {
         method: "POST",
         body: JSON.stringify({ message: content, conversation_id: activeId, provider })
       });
       setActiveId(result.conversation_id);
-      setMessages(current => [...current.filter(item => item.id !== temporaryId), { role: "assistant", content: result.reply }]);
+      setMessages(current => [...current.filter(item => item.id !== temporaryId && item.id !== temporaryUserId), { role: "assistant", content: result.reply }]);
       await refresh();
     } catch (error) {
-      setMessages(current => current.filter(item => item.id !== temporaryId));
+      setMessages(current => current.filter(item => item.id !== temporaryId && item.id !== temporaryUserId));
+      setDraft(content);
       setNotice(error.message);
     } finally { setBusy(false); }
   }
