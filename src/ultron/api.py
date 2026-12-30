@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 from pathlib import Path
+import base64
+import binascii
+import secrets
 
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
@@ -44,6 +47,31 @@ def create_app(
         description="Hybrid AI assistant backend with persistent memory and approval records.",
     )
     app.state.memory, app.state.approvals, app.state.chat_router = memory, approvals, chat_router
+
+    @app.middleware("http")
+    async def demo_basic_auth(request, call_next):
+        # Optional browser-native password gate for public demo deployments.
+        if settings.demo_username and settings.demo_password:
+            authorization = request.headers.get("authorization", "")
+            valid = False
+            if authorization.startswith("Basic "):
+                try:
+                    decoded = base64.b64decode(authorization[6:], validate=True).decode("utf-8")
+                    username, password = decoded.split(":", 1)
+                    valid = (
+                        secrets.compare_digest(username, settings.demo_username)
+                        and secrets.compare_digest(password, settings.demo_password)
+                    )
+                except (ValueError, UnicodeDecodeError, binascii.Error):
+                    valid = False
+            if not valid:
+                from fastapi.responses import JSONResponse
+                return JSONResponse(
+                    {"detail": "Demo login required."},
+                    status_code=401,
+                    headers={"WWW-Authenticate": 'Basic realm="ULTRON Demo"'},
+                )
+        return await call_next(request)
 
     @app.get("/api/health")
     def health() -> dict[str, str]:
