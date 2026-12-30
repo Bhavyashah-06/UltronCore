@@ -76,14 +76,6 @@ def test_built_dashboard_is_served_from_root(tmp_path):
 
 
 def test_demo_basic_auth_protects_dashboard_and_api(tmp_path):
-    app = create_app(
-        settings=Settings(
-            database_path=str(tmp_path / "ultron.db"),
-            demo_username="reviewer",
-            demo_password="long-test-password",
-        ),
-        router=FakeRouter(),
-    )
     dashboard = tmp_path / "dist"
     dashboard.mkdir()
     (dashboard / "index.html").write_text("<html>ULTRON</html>", encoding="utf-8")
