@@ -1,36 +1,40 @@
 # Implementation status
 
-## Delivered: backend foundation and reliability
+## Delivered: backend foundation
 
 - [x] Python package and CLI entry point
-- [x] FastAPI backend and health/chat/conversation endpoints
+- [x] FastAPI health, chat, conversation-history and approval endpoints
 - [x] Ollama local provider and OpenAI-compatible cloud provider
 - [x] Hybrid routing and explicit cloud-only mode
 - [x] SQLite conversation history
-- [x] One-time approval ledger; decisions do not execute actions
-- [x] Unit, provider, and API tests
-- [x] GitHub Actions CI for Python 3.11, 3.12, and 3.13
+- [x] One-time approval/rejection ledger; decisions do not execute actions
+- [x] Backend unit, provider and API tests
 
-## Delivered: dashboard source
+## Delivered: dashboard
 
-- [x] React/Vite dashboard under frontend/
-- [x] Overview with backend status and conversation/approval counts
-- [x] Chat workspace wired to the FastAPI chat endpoint
-- [x] Conversation history browser
-- [x] Approval center wired to approval ledger endpoints
-- [x] Provider preference selector for auto, cloud, and local routing
-- [x] Vite development proxy for local FastAPI API
-- [x] Approval boundary notice; approval decisions do not execute external actions
+- [x] Responsive React/Vite command-center interface
+- [x] Overview with API status, conversation count and approval count
+- [x] AI chat wired to FastAPI with provider selection
+- [x] Conversation history browser and search by conversation ID
+- [x] Approval center with create, approve and reject ledger operations
+- [x] Explicit notice that approval records do not execute external actions
+- [x] Mobile navigation and responsive layouts
+
+## Automated verification
+
+- [x] Python CI matrix for Python 3.11, 3.12 and 3.13
+- [x] Frontend production build job in GitHub Actions
+- [ ] Confirm CI results for the latest branch commit
 
 ## Not yet implemented
 
 - [ ] Hosted public deployment
 - [ ] Authentication and authorization for remote access
+- [ ] Long-term personal profile and semantic memory
 - [ ] Actual tool execution adapters
 - [ ] Voice input and text-to-speech
 - [ ] Packaged Windows desktop client / installer
-- [ ] Automated frontend build/test job in GitHub Actions
 
-## Verification
+## Verification policy
 
-Dashboard source has been committed to the feature branch. A successful frontend build and backend test run must still be confirmed by CI or a real runtime. Do not describe unchecked items as verified.
+A committed source file is not proof that it runs. Mark build and test checks complete only after GitHub Actions reports success. Current approval decisions update the ledger only; they do not perform external actions.
