@@ -20,6 +20,12 @@
 - [x] Explicit notice that approval records do not execute external actions
 - [x] Mobile navigation and responsive layouts
 
+## Project presentation
+
+- [x] Public-facing README with architecture, API surface and limitations
+- [x] Recruiter/developer showcase walkthrough
+- [x] Security and deployment caveats
+
 ## Automated verification
 
 - [x] Python CI matrix for Python 3.11, 3.12 and 3.13
@@ -34,6 +40,7 @@
 - [ ] Actual tool execution adapters
 - [ ] Voice input and text-to-speech
 - [ ] Packaged Windows desktop client / installer
+- [ ] Production deployment hardening
 
 ## Verification policy
 
