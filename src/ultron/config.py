@@ -34,6 +34,7 @@ class Settings:
     port: int = 8000
     demo_username: str = ""
     demo_password: str = ""
+    require_demo_auth: bool = False
 
     @classmethod
     def from_env(cls, load_file: bool = True) -> "Settings":
@@ -57,4 +58,5 @@ class Settings:
             port=int(os.getenv("ULTRON_PORT", os.getenv("PORT", str(defaults.port)))),
             demo_username=os.getenv("ULTRON_DEMO_USERNAME", ""),
             demo_password=os.getenv("ULTRON_DEMO_PASSWORD", ""),
+            require_demo_auth=os.getenv("ULTRON_REQUIRE_DEMO_AUTH", "").lower() in {"1", "true", "yes", "on"},
         )
