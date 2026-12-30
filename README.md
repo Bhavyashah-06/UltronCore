@@ -63,6 +63,20 @@ You can inspect the source, tests, architecture and implementation status direct
 - [Implementation status](docs/IMPLEMENTATION-STATUS.md)
 - [Showcase walkthrough](docs/SHOWCASE.md)
 
+## Hosted demo (optional)
+
+A single-container deployment can serve both the React dashboard and FastAPI API. The repository includes a [Dockerfile](Dockerfile) and a [Render Blueprint](render.yaml) targeting the `feature/ultron-mvp` branch.
+
+To prepare a hosted demo:
+1. Create a Render account and start a Blueprint deployment using this repository and the `feature/ultron-mvp` branch.
+2. Supply `ULTRON_CLOUD_API_KEY`, `ULTRON_DEMO_USERNAME`, and `ULTRON_DEMO_PASSWORD` as private environment secrets in Render. Use a restricted provider key with a spending limit.
+3. Keep `ULTRON_PROVIDER=cloud`; the hosted demo does not need Ollama.
+4. Deploy manually after reviewing the blueprint and its free-instance limitations.
+
+The demo is protected by HTTP Basic authentication when both demo credentials are set. The free Render filesystem is ephemeral: SQLite conversations and approval records can be lost when the service restarts, sleeps or redeploys. This is a demonstration deployment, not durable production hosting. Never deploy without setting both demo credentials and a cloud API key.
+
+A deployment is not live merely because the manifest exists. The public URL should be shared only after the host reports a successful deploy and the health/chat checks pass.
+
 ## Run locally (optional)
 
 This section is for contributors who choose to run the project. Ollama is optional; cloud mode needs an API key from a compatible provider. **Never commit API keys or other secrets.**
