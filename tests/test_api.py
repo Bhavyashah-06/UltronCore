@@ -73,3 +73,18 @@ def test_built_dashboard_is_served_from_root(tmp_path):
     response = TestClient(app).get("/")
     assert response.status_code == 200
     assert "ULTRON demo" in response.text
+
+
+def test_demo_basic_auth_protects_dashboard_and_api(tmp_path):
+    app = create_app(
+        settings=Settings(
+            database_path=str(tmp_path / "ultron.db"),
+            demo_username="reviewer",
+            demo_password="long-test-password",
+        ),
+        router=FakeRouter(),
+    )
+    client = TestClient(app)
+    assert client.get("/api/health").status_code == 401
+    response = client.get("/api/health", auth=("reviewer", "long-test-password"))
+    assert response.status_code == 200
