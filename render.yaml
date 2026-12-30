@@ -12,6 +12,8 @@ services:
     envVars:
       - key: ULTRON_PROVIDER
         value: cloud
+      - key: ULTRON_REQUIRE_DEMO_AUTH
+        value: "true"
       - key: ULTRON_CLOUD_BASE_URL
         value: https://api.openai.com/v1
       - key: ULTRON_CLOUD_MODEL
