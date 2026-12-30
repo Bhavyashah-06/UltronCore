@@ -10,11 +10,16 @@ on:
       - main
   workflow_dispatch:
 
+concurrency:
+  group: ultron-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
 jobs:
   backend:
+    timeout-minutes: 15
     name: Python ${{ matrix.python-version }} tests
     runs-on: ubuntu-latest
     strategy:
@@ -37,6 +42,7 @@ jobs:
         run: python -m pytest
 
   frontend:
+    timeout-minutes: 15
     name: Frontend production build
     runs-on: ubuntu-latest
     defaults:
