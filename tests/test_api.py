@@ -85,6 +85,21 @@ def test_demo_basic_auth_protects_dashboard_and_api(tmp_path):
         router=FakeRouter(),
     )
     client = TestClient(app)
-    assert client.get("/api/health").status_code == 401
-    response = client.get("/api/health", auth=("reviewer", "long-test-password"))
+    # Hosting platforms need an unauthenticated health probe; application data stays gated.
+    assert client.get("/api/health").status_code == 200
+    assert client.get("/api/conversations").status_code == 401
+    response = client.get("/api/conversations", auth=("reviewer", "long-test-password"))
     assert response.status_code == 200
+
+
+def test_demo_auth_requires_both_credentials(tmp_path):
+    import pytest
+
+    with pytest.raises(ValueError, match="Set both ULTRON_DEMO_USERNAME"):
+        create_app(
+            settings=Settings(
+                database_path=str(tmp_path / "ultron.db"),
+                demo_username="reviewer",
+            ),
+            router=FakeRouter(),
+        )
