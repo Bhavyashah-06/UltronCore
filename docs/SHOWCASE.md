@@ -37,7 +37,7 @@ The dashboard can be inspected as source on GitHub without running either servic
 
 - No public hosted demo is currently provided.
 - Approval decisions do not trigger external actions.
-- No connected-app integrations, voice interface, user authentication or semantic personal memory yet.
+- No connected-app integrations, voice interface, multi-user identity management or semantic personal memory yet. The optional HTTP Basic gate is only for a protected single-reviewer demo.
 - CI is configured, but describe tests/build as passing only after the latest GitHub Actions run is green.
 
 ## 6. Submission checklist
