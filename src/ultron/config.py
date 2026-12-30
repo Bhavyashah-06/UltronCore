@@ -38,17 +38,20 @@ class Settings:
     def from_env(cls, load_file: bool = True) -> "Settings":
         if load_file:
             _load_env_file()
-        provider = os.getenv("ULTRON_PROVIDER", "auto").lower().strip()
+        defaults = cls()
+        provider = os.getenv("ULTRON_PROVIDER", defaults.provider).lower().strip()
         if provider not in {"auto", "local", "cloud"}:
             raise ValueError("ULTRON_PROVIDER must be auto, local, or cloud")
         return cls(
             provider=provider,
-            ollama_url=os.getenv("ULTRON_OLLAMA_URL", cls.ollama_url).rstrip("/"),
-            ollama_model=os.getenv("ULTRON_OLLAMA_MODEL", cls.ollama_model),
-            cloud_base_url=os.getenv("ULTRON_CLOUD_BASE_URL", cls.cloud_base_url).rstrip("/"),
+            ollama_url=os.getenv("ULTRON_OLLAMA_URL", defaults.ollama_url).rstrip("/"),
+            ollama_model=os.getenv("ULTRON_OLLAMA_MODEL", defaults.ollama_model),
+            cloud_base_url=os.getenv(
+                "ULTRON_CLOUD_BASE_URL", defaults.cloud_base_url
+            ).rstrip("/"),
             cloud_api_key=os.getenv("ULTRON_CLOUD_API_KEY", ""),
-            cloud_model=os.getenv("ULTRON_CLOUD_MODEL", cls.cloud_model),
-            database_path=os.getenv("ULTRON_DATABASE_PATH", cls.database_path),
-            host=os.getenv("ULTRON_HOST", cls.host),
-            port=int(os.getenv("ULTRON_PORT", str(cls.port))),
+            cloud_model=os.getenv("ULTRON_CLOUD_MODEL", defaults.cloud_model),
+            database_path=os.getenv("ULTRON_DATABASE_PATH", defaults.database_path),
+            host=os.getenv("ULTRON_HOST", defaults.host),
+            port=int(os.getenv("ULTRON_PORT", str(defaults.port))),
         )
