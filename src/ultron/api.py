@@ -40,6 +40,8 @@ def create_app(
     settings = settings or Settings.from_env()
     if bool(settings.demo_username) != bool(settings.demo_password):
         raise ValueError("Set both ULTRON_DEMO_USERNAME and ULTRON_DEMO_PASSWORD, or leave both unset")
+    if settings.require_demo_auth and not (settings.demo_username and settings.demo_password):
+        raise ValueError("Demo authentication is required; configure ULTRON_DEMO_USERNAME and ULTRON_DEMO_PASSWORD")
 
     memory = ConversationStore(settings.database_path)
     approvals = ApprovalStore(settings.database_path)
