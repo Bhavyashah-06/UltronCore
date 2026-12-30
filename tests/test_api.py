@@ -84,12 +84,26 @@ def test_demo_basic_auth_protects_dashboard_and_api(tmp_path):
         ),
         router=FakeRouter(),
     )
+    dashboard = tmp_path / "dist"
+    dashboard.mkdir()
+    (dashboard / "index.html").write_text("<html>ULTRON</html>", encoding="utf-8")
+    app = create_app(
+        settings=Settings(
+            database_path=str(tmp_path / "ultron.db"),
+            demo_username="reviewer",
+            demo_password="long-test-password",
+        ),
+        router=FakeRouter(),
+        dashboard_dir=dashboard,
+    )
     client = TestClient(app)
-    # Hosting platforms need an unauthenticated health probe; application data stays gated.
+    # Hosting platforms need an unauthenticated health probe; app routes stay gated.
     assert client.get("/api/health").status_code == 200
     assert client.get("/api/conversations").status_code == 401
+    assert client.get("/").status_code == 401
     response = client.get("/api/conversations", auth=("reviewer", "long-test-password"))
     assert response.status_code == 200
+    assert "ULTRON" in client.get("/", auth=("reviewer", "long-test-password")).text
 
 
 def test_demo_auth_requires_both_credentials(tmp_path):
@@ -100,6 +114,20 @@ def test_demo_auth_requires_both_credentials(tmp_path):
             settings=Settings(
                 database_path=str(tmp_path / "ultron.db"),
                 demo_username="reviewer",
+            ),
+            router=FakeRouter(),
+        )
+
+
+def test_hosted_demo_can_require_authentication(tmp_path):
+    import pytest
+
+    with pytest.raises(ValueError, match="Demo authentication is required"):
+        create_app(
+            settings=Settings(
+                database_path=str(tmp_path / "ultron.db"),
+                provider="cloud",
+                require_demo_auth=True,
             ),
             router=FakeRouter(),
         )
