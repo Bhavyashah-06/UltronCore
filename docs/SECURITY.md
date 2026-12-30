@@ -25,6 +25,12 @@ Approval records are state records only. The current application does not have a
 
 Review deployment manifests before using them. A manifest copied from another project or referencing a different app entry point, Dockerfile, environment-variable names or health route must not be treated as a working ULTRON deployment configuration.
 
+## Hosted demo protection
+
+The optional `ULTRON_DEMO_USERNAME` and `ULTRON_DEMO_PASSWORD` settings enable a browser-native HTTP Basic authentication gate across the dashboard and API. Set both to strong, unique secrets in the hosting provider; do not commit them. Basic authentication must be used only over HTTPS. This is a simple single-reviewer demo gate, not multi-user identity management or production authorization.
+
+The included Render free-service blueprint uses ephemeral storage. Conversation and approval records may disappear after a restart, spin-down or deploy. Do not use it for sensitive or important personal data.
+
 ## Safe demo setup
 
 Use a private development environment and a test API key with appropriate spending limits. Never paste secrets into GitHub issues, PR comments, screenshots or chat transcripts.
