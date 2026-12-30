@@ -2,7 +2,7 @@
 
 ## Current trust boundary
 
-The current MVP exposes FastAPI endpoints for health, chat, conversation history and approval records. It does not currently implement user authentication or authorization. Treat it as a local development service, not a production multi-user service.
+The current MVP exposes FastAPI endpoints for health, chat, conversation history and approval records. An optional HTTP Basic gate protects the dashboard and application endpoints when both demo credentials are configured; `/api/health` remains public for hosting health checks. This is a single-reviewer demo control, not production-grade multi-user authentication or granular authorization. Treat the service as a demo, not a production multi-user service.
 
 ## Before any public deployment
 
