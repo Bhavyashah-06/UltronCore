@@ -1,28 +1,36 @@
 # Implementation status
 
-## Delivered in the MVP foundation and reliability milestone
+## Delivered: backend foundation and reliability
 
 - [x] Python package and CLI entry point
-- [x] FastAPI backend
-- [x] Ollama chat provider (optional runtime dependency)
-- [x] OpenAI-compatible cloud chat provider
-- [x] Local-first hybrid routing and explicit cloud-only mode
+- [x] FastAPI backend and health/chat/conversation endpoints
+- [x] Ollama local provider and OpenAI-compatible cloud provider
+- [x] Hybrid routing and explicit cloud-only mode
 - [x] SQLite conversation history
-- [x] One-time approval decision ledger (records decisions only; does not execute actions)
-- [x] Unit tests for routing, memory, and approval transitions
-- [x] Cloud provider tests using mocked HTTP responses (no API key required for tests)
-- [x] API integration tests for health, chat persistence, and approval endpoints
-- [x] GitHub Actions workflow for Python 3.11, 3.12, and 3.13
+- [x] One-time approval ledger; decisions do not execute actions
+- [x] Unit, provider, and API tests
+- [x] GitHub Actions CI for Python 3.11, 3.12, and 3.13
+
+## Delivered: dashboard source
+
+- [x] React/Vite dashboard under frontend/
+- [x] Overview with backend status and conversation/approval counts
+- [x] Chat workspace wired to the FastAPI chat endpoint
+- [x] Conversation history browser
+- [x] Approval center wired to approval ledger endpoints
+- [x] Provider preference selector for auto, cloud, and local routing
+- [x] Vite development proxy for local FastAPI API
+- [x] Approval boundary notice; approval decisions do not execute external actions
 
 ## Not yet implemented
 
-- [ ] React web dashboard
-- [ ] PySide6 desktop client
-- [ ] Speech recognition and text-to-speech
+- [ ] Hosted public deployment
+- [ ] Authentication and authorization for remote access
 - [ ] Actual tool execution adapters
-- [ ] Authentication for remote access
-- [ ] Packaged Windows installer
+- [ ] Voice input and text-to-speech
+- [ ] Packaged Windows desktop client / installer
+- [ ] Automated frontend build/test job in GitHub Actions
 
-## Verification note
+## Verification
 
-The test workflow has been added to the repository, but its successful execution must be confirmed from the GitHub Actions run results. Do not describe unchecked items as completed project features.
+Dashboard source has been committed to the feature branch. A successful frontend build and backend test run must still be confirmed by CI or a real runtime. Do not describe unchecked items as verified.
