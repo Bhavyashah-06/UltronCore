@@ -21,7 +21,7 @@ jobs:
   backend:
     timeout-minutes: 15
     name: Python ${{ matrix.python-version }} tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     strategy:
       fail-fast: false
       matrix:
@@ -44,7 +44,7 @@ jobs:
   frontend:
     timeout-minutes: 15
     name: Frontend production build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     defaults:
       run:
         working-directory: frontend
